@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0"/>
+<title>Mary Di Iorio — Exposições & Destaques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+/* ====================================================
+   RESET & BASE
+   ==================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a84c;--gold2:#f0d485;--gb:#ffcc00;
+  --dark:#090909;--mid:#111;
+  --border:rgba(255,255,255,0.07);
+  --text:rgba(255,255,255,0.80);--muted:rgba(255,255,255,0.40);
+  --red:#c01010;--green:#27ae60;
+
+  /* Escala tipográfica responsiva */
+  --fs-xs:11px;
+  --fs-sm:12px;
+  --fs-base:13px;
+  --fs-md:14px;
+  --fs-label:9px;
+  --fs-eyebrow:9px;
+}
+
+/* Em mobile, aumentar base */
+@media(max-width:480px){
+  :root{
+    --fs-xs:12px;
+    --fs-sm:13px;
+    --fs-base:14px;
+    --fs-md:15px;
+    --fs-label:10px;
+    --fs-eyebrow:10px;
+  }
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:'Barlow',sans-serif;
+  background:var(--dark);
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+  /* Previne zoom involuntário em inputs */
+  font-size:var(--fs-base);
+}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cardPulse{0%,100%{box-shadow:0 0 0 0 rgba(39,174,96,0)}50%{box-shadow:0 0 16px 4px rgba(39,174,96,.18)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ====================================================
+   TICKER
+   ==================================================== */
+.ticker-bar{
+  background:var(--gb);
+  overflow:hidden;
+  height:36px;
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+}
+.ticker-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  background:#000;
+  color:var(--gb);
+  padding:0 12px;
+  height:100%;
+  display:flex;
+  align-items:center;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.ticker-wrap{overflow:hidden;flex:1;height:100%}
+.ticker-track{
+  display:flex;align-items:center;height:100%;
+  white-space:nowrap;animation:ticker 55s linear infinite;
+}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  color:#000;padding-right:40px;
+}
+.tdot{width:4px;height:4px;background:#000;border-radius:50%}
+.tlight{font-weight:300;opacity:.6}
+
+/* ====================================================
+   HEADER
+   ==================================================== */
+.site-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;
+  height:56px;
+  border-bottom:1px solid var(--border);
+  background:rgba(9,9,9,.97);
+  position:sticky;top:0;z-index:100;
+}
+.hb-brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hb-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:300;line-height:1;
+  white-space:nowrap;
+}
+.hb-name em{color:var(--gold);font-style:italic}
+.hb-sub{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);
+}
+.hdr-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.status-pill{
+  display:flex;align-items:center;gap:5px;
+  padding:4px 10px;
+  border:1px solid rgba(39,174,96,.25);
+  border-radius:14px;
+}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+.slabel{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(39,174,96,.8);
+}
+.btn-icon{
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;
+  background:transparent;border:1px solid rgba(201,168,76,.3);
+  color:var(--gold);border-radius:3px;cursor:pointer;
+  transition:background .2s;flex-shrink:0;
+  /* Área de toque adequada para mobile */
+  min-width:44px;min-height:44px;
+}
+.btn-icon:hover{background:rgba(201,168,76,.1)}
+.btn-icon.spinning svg{animation:spin 1s linear infinite}
+
+@media(max-width:380px){
+  .status-pill{display:none}
+  .hb-name{font-size:18px}
+}
+
+/* ====================================================
+   MINI CARDS STRIP
+   ==================================================== */
+.strip-wrap{border-bottom:1px solid var(--border)}
+.strip-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px 8px;gap:8px;flex-wrap:wrap;
+}
+.strip-eyebrow{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:var(--fs-eyebrow);letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+}
+.strip-filters{display:flex;gap:5px;flex-shrink:0}
+.sf{
+  padding:5px 12px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:var(--fs-eyebrow);letter-spacing:1.5px;
+  text-transform:uppercase;
+  border:1px solid var(--border);color:var(--muted);
+  background:transparent;border-radius:12px;cursor:pointer;
+  transition:all .18s;white-space:nowrap;
+  /* Toque adequado */
+  min-height:32px;
+}
+.sf.act{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.07)}
+
+.strip-scroll{
+  display:flex;gap:10px;overflow-x:auto;
+  scrollbar-width:none;padding:6px 16px 14px;
+  -webkit-overflow-scrolling:touch;
+  /* Snap para melhor UX mobile */
+  scroll-snap-type:x mandatory;
+}
+.strip-scroll::-webkit-scrollbar{display:none}
+
+.mc{
+  flex-shrink:0;
+  background:var(--mid);border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  padding:14px 15px;border-radius:4px;
+  /* Largura adaptada para mobile */
+  width:clamp(180px,52vw,220px);
+  cursor:pointer;transition:all .2s;
+  scroll-snap-align:start;
+}
+.mc:active{transform:scale(.97)}
+.mc.now{
+  border-left-color:var(--green);
+  border-color:rgba(39,174,96,.2);
+  background:rgba(39,174,96,.025);
+  animation:cardPulse 3s infinite;
+}
+.mc.up{border-left-color:var(--red)}
+.mc.feat{border-left-color:var(--gold2);border-color:rgba(201,168,76,.18);background:rgba(201,168,76,.025)}
+.mc-lbl{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:var(--fs-eyebrow);text-transform:uppercase;
+  letter-spacing:2px;color:var(--gold);margin-bottom:4px;
+}
+.mc.now .mc-lbl{color:var(--green)}
+.mc.up .mc-lbl{color:var(--red)}
+.mc.feat .mc-lbl{color:var(--gold2)}
+.mc-ttl{
+  font-family:'Playfair Display',serif;
+  font-size:14px;font-weight:700;
+  color:#fff;line-height:1.25;margin-bottom:3px;
+}
+.mc-det{font-size:11px;color:rgba(255,255,255,.35)}
+.blive{
+  display:inline-block;margin-left:5px;
+  padding:1px 6px;
+  background:rgba(39,174,96,.2);
+  border:1px solid rgba(39,174,96,.5);
+  color:#2ecc71;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  border-radius:6px;vertical-align:middle;
+  animation:pulse 1.5s infinite;
+}
+
+/* ====================================================
+   VUELING SECTION
+   ==================================================== */
+.vueling-section{
+  position:relative;
+  background:#050504;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.v-stripe{height:3px;background:linear-gradient(90deg,var(--gb),#fff8c0 50%,var(--gb))}
+
+.v-inner{
+  position:relative;z-index:2;
+  max-width:960px;margin:0 auto;
+  padding:28px 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+/* Mobile: empilhar colunas */
+@media(max-width:640px){
+  .v-inner{
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:24px 16px;
+  }
+  .v-left{
+    border-right:none !important;
+    padding-right:0 !important;
+    padding-bottom:20px;
+    border-bottom:1px solid rgba(255,204,0,.1);
+  }
+}
+
+.v-left{
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(255,204,0,.1);
+  padding-right:24px;
+}
+.v-right{display:flex;flex-direction:column;gap:18px}
+
+.vbrand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.vlogo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:16px;font-weight:700;
+  letter-spacing:6px;text-transform:uppercase;color:var(--gb);
+}
+.vdiv{width:1px;height:14px;background:rgba(255,204,0,.3)}
+.vtag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(255,255,255,.38);
+}
+.vlive{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;
+  background:rgba(39,174,96,.1);border:1px solid rgba(39,174,96,.3);
+  border-radius:2px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:#2ecc71;margin-bottom:12px;width:fit-content;
+}
+.vlive-d{width:5px;height:5px;border-radius:50%;background:#2ecc71;animation:pulse 1.2s infinite}
+
+.vh1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,6vw,38px);
+  font-weight:700;line-height:1.1;margin-bottom:6px;
+}
+.vh1 em{color:var(--gb);font-style:italic;font-family:'Playfair Display',serif}
+.vsub{font-size:12px;font-style:italic;color:rgba(255,255,255,.25);margin-bottom:12px}
+.vline{width:32px;height:1px;background:var(--gb);margin-bottom:12px}
+.vbody{font-size:var(--fs-base);line-height:1.75;color:rgba(255,255,255,.78);font-weight:300}
+.vbodyen{font-size:11px;font-style:italic;color:rgba(255,255,255,.22);line-height:1.6;margin-top:8px}
+
+.vlbl{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:var(--fs-eyebrow);letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:8px;
+}
+.vchips{display:flex;gap:5px;flex-wrap:wrap}
+.vc{
+  display:inline-flex;align-items:center;
+  background:rgba(255,204,0,.07);
+  border:1px solid rgba(255,204,0,.2);
+  color:rgba(255,255,255,.68);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 9px;border-radius:2px;
+}
+.vc.hi{background:rgba(255,204,0,.14);border-color:rgba(255,204,0,.42);color:#fff}
+
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vst{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:3px;padding:10px 12px}
+.vstn{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gb);line-height:1}
+.vstl{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.33);margin-top:3px}
+
+.vctas{display:flex;gap:8px;flex-wrap:wrap}
+.bvy{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 16px;background:var(--gb);color:#000;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;border:none;cursor:pointer;
+  transition:background .2s;flex:1;
+  min-height:44px;/* Toque adequado */
+}
+.bvy:hover,.bvy:active{background:#fff}
+.bvo{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 16px;background:transparent;color:#fff;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.2);border-radius:2px;
+  transition:all .22s;flex:1;
+  min-height:44px;
+}
+.bvo:hover,.bvo:active{border-color:var(--gb);color:var(--gb)}
+
+/* ====================================================
+   EXPOSIÇÕES
+   ==================================================== */
+.expos-sec{padding:24px 16px}
+.expos-hdr{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:16px;gap:12px;flex-wrap:wrap;
+}
+.expos-h{display:flex;flex-direction:column;gap:4px}
+.expos-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,5vw,30px);
+  font-weight:300;line-height:1;
+}
+.expos-title em{color:var(--gold);font-style:italic}
+.expos-ct{font-size:var(--fs-sm);color:var(--muted)}
+.expos-filters{display:flex;gap:5px;flex-wrap:wrap}
+.ef{
+  padding:5px 12px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:var(--fs-eyebrow);letter-spacing:1.5px;
+  text-transform:uppercase;
+  border:1px solid var(--border);color:var(--muted);
+  background:transparent;border-radius:12px;cursor:pointer;
+  transition:all .18s;white-space:nowrap;
+  min-height:32px;
+}
+.ef.act{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.07)}
+
+/* Grid: 1 coluna em mobile, 2+ em desktop */
+.expos-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+@media(min-width:540px){
+  .expos-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+}
+
+.ecard{
+  background:var(--mid);border:1px solid var(--border);
+  border-radius:5px;padding:16px 16px 14px;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;cursor:pointer;
+  transition:all .2s;
+  animation:fadeUp .35s ease both;
+}
+.ecard::before{
+  content:'';position:absolute;
+  left:0;top:0;bottom:0;width:3px;
+  background:var(--gold);
+}
+.ecard.live::before{background:var(--green)}
+.ecard.upcoming::before{background:var(--red)}
+.ecard.award-c::before{background:var(--gold2)}
+.ecard:active{transform:scale(.99)}
+@media(hover:hover){
+  .ecard:hover{background:rgba(255,255,255,.022);transform:translateY(-2px)}
+}
+.ecard.live{
+  border-color:rgba(39,174,96,.14);
+  background:rgba(39,174,96,.012);
+  animation:cardPulse 4s infinite;
+}
+
+.etop{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:8px;gap:6px;
+}
+.ebadges{display:flex;gap:3px;flex-wrap:wrap;flex:1}
+.eb{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:8px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:3px 7px;border-radius:7px;
+}
+.eb.live{background:rgba(39,174,96,.18);border:1px solid rgba(39,174,96,.38);color:#2ecc71;animation:pulse 1.5s infinite}
+.eb.upcoming{background:rgba(192,16,16,.1);border:1px solid rgba(192,16,16,.26);color:#e05555}
+.eb.award{background:rgba(201,168,76,.13);border:1px solid rgba(201,168,76,.35);color:var(--gold2)}
+.eb.feat{background:rgba(240,212,133,.09);border:1px solid rgba(240,212,133,.26);color:var(--gold2)}
+
+.edate{font-size:10px;color:var(--muted);font-style:italic;white-space:nowrap;flex-shrink:0}
+.esrc{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;
+}
+.ename{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:400;line-height:1.25;margin-bottom:4px;
+}
+.eloc{font-size:11px;color:rgba(255,255,255,.33);margin-bottom:9px}
+.edesc{
+  font-size:var(--fs-base);
+  color:var(--text);line-height:1.7;font-weight:300;
+  margin-bottom:10px;flex:1;
+}
+.etags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px}
+.etag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:8px;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 7px;
+  border:1px solid rgba(255,255,255,.07);
+  color:rgba(255,255,255,.27);border-radius:6px;
+}
+.efoot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:6px;
+}
+.elink{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  display:flex;align-items:center;gap:4px;
+  opacity:.65;transition:opacity .2s;
+  padding:4px 0;/* Área de toque */
+}
+.elink:hover{opacity:1}
+.ehint{
+  font-size:10px;color:rgba(255,255,255,.18);
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px;
+}
+@media(max-width:380px){.ehint{display:none}}
+
+/* ====================================================
+   MODAL BASE
+   ==================================================== */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.88);
+  z-index:200;opacity:0;pointer-events:none;
+  transition:opacity .25s;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+@media(min-width:600px){.overlay{align-items:center}}
+.overlay.open{opacity:1;pointer-events:all}
+
+.mbox{
+  background:#111;
+  border-radius:16px 16px 0 0;
+  border:1px solid rgba(201,168,76,.18);
+  border-top:2px solid var(--gold);
+  padding:24px 20px 36px;
+  width:100%;
+  max-height:92vh;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  transform:translateY(30px);
+  transition:transform .28s;
+  position:relative;
+}
+.overlay.open .mbox{transform:translateY(0)}
+
+@media(min-width:600px){
+  .mbox{
+    border-radius:8px;
+    max-width:740px;
+    max-height:88vh;
+    padding:28px 28px 36px;
+  }
+}
+
+.drag-handle{
+  width:42px;height:4px;
+  background:rgba(255,255,255,.12);
+  border-radius:2px;margin:0 auto 20px;
+}
+@media(min-width:600px){.drag-handle{display:none}}
+
+.mcls{
+  position:absolute;top:16px;right:16px;
+  background:none;border:none;
+  color:var(--muted);font-size:20px;
+  cursor:pointer;padding:6px 10px;line-height:1;
+  border-radius:3px;transition:color .2s;
+  /* Área de toque */
+  min-width:44px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.mcls:hover{color:#fff}
+
+.meyebrow{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:5px;
+}
+.mtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,4vw,24px);
+  font-weight:300;margin-bottom:5px;padding-right:36px;
+}
+.msub{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:20px}
+.mbody{font-size:var(--fs-base);line-height:1.8;color:var(--text);font-weight:300;margin-bottom:16px}
+.mtags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:18px}
+.mtag{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:3px 8px;
+  border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.35);border-radius:7px;
+}
+.mctas{display:flex;gap:8px;flex-wrap:wrap}
+.mctas a,.mctas button{flex:1;min-width:140px;justify-content:center}
+.mfoot{
+  margin-top:18px;padding-top:14px;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;
+}
+.mnote{font-size:11px;color:rgba(255,255,255,.22);font-style:italic;flex:1;min-width:0}
+
+/* ====================================================
+   MODAL VUELING — CARDS DAS OBRAS
+   ==================================================== */
+.vw-obra-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:4px;
+}
+/* Em telas muito estreitas, 1 coluna */
+@media(max-width:440px){
+  .vw-obra-list{grid-template-columns:1fr}
+}
+
+.vw-obra-btn{
+  background:#0d0d0d;
+  border:1px solid rgba(201,168,76,.18);
+  border-radius:6px;padding:0;overflow:hidden;
+  cursor:pointer;transition:all .25s;
+  display:flex;flex-direction:column;
+  text-align:left;width:100%;position:relative;
+}
+.vw-obra-btn:hover{
+  border-color:rgba(201,168,76,.55);
+  transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(0,0,0,.5);
+}
+.vw-obra-btn:active{transform:scale(.98)}
+
+.vw-thumb-img{
+  width:100%;height:auto;display:block;
+  transition:transform .35s ease;
+}
+.vw-obra-btn:hover .vw-thumb-img{transform:scale(1.04)}
+
+.vw-play-overlay{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0);transition:background .25s;
+  pointer-events:none;
+}
+.vw-obra-btn:hover .vw-play-overlay{background:rgba(0,0,0,.45)}
+.vw-obra-btn:active .vw-play-overlay{background:rgba(0,0,0,.55)}
+
+.vw-play-circle{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(255,204,0,.9);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(.7);transition:all .25s;
+}
+.vw-obra-btn:hover .vw-play-circle,
+.vw-obra-btn:active .vw-play-circle{opacity:1;transform:scale(1)}
+.vw-play-circle svg{margin-left:4px}
+
+/* Mobile: play sempre visível como hint */
+@media(max-width:600px){
+  .vw-play-circle{opacity:.6;transform:scale(.85)}
+  .vw-play-overlay{background:rgba(0,0,0,.15)}
+}
+
+.vw-info{padding:12px 14px 14px}
+.vw-ser{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:8px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:5px;
+}
+.vw-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:4px;color:#fff}
+.vw-meta{font-size:11px;color:rgba(255,255,255,.33);font-style:italic}
+
+.vw-hint{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 14px;
+  background:rgba(255,204,0,.06);
+  border-top:1px solid rgba(255,204,0,.1);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,204,0,.6);
+}
+
+/* ====================================================
+   LIGHTBOX PLAYLIST
+   ==================================================== */
+.lb-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.97);
+  z-index:400;opacity:0;pointer-events:none;
+  transition:opacity .28s;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  padding:16px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.lb-overlay.open{opacity:1;pointer-events:all}
+
+.lb-header{
+  width:100%;max-width:920px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:14px;flex-shrink:0;gap:12px;
+}
+.lb-meta{display:flex;flex-direction:column;gap:4px}
+.lb-eyebrow{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+}
+.lb-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(17px,4vw,23px);
+  font-weight:300;color:#fff;
+}
+.lb-subtitle{
+  font-size:11px;color:rgba(255,255,255,.3);
+  font-style:italic;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;
+}
+
+.lb-close{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.7);cursor:pointer;border-radius:3px;
+  padding:10px 16px;
+  font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:2px;font-size:11px;text-transform:uppercase;
+  transition:all .2s;flex-shrink:0;white-space:nowrap;
+  min-height:44px;
+}
+.lb-close:hover{background:rgba(255,255,255,.12);border-color:rgba(201,168,76,.4);color:var(--gold)}
+
+/* Desktop: vídeo + playlist lado a lado */
+.lb-body{
+  width:100%;max-width:920px;
+  display:grid;
+  grid-template-columns:1fr 200px;
+  gap:12px;
+  flex:1;min-height:0;
+}
+
+/* Mobile: empilhar (vídeo em cima, playlist embaixo) */
+@media(max-width:640px){
+  .lb-overlay{
+    justify-content:flex-start;
+    padding:12px;
+  }
+  .lb-body{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto;
+    gap:12px;
+  }
+}
+
+/* Frame 16:9 */
+.lb-frame-wrap{
+  position:relative;background:#000;
+  border-radius:6px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+}
+.lb-frame-wrap::before{content:'';display:block;padding-top:56.25%}
+.lb-frame-wrap iframe{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;border:none;display:block;
+}
+
+/* Playlist */
+.lb-playlist{
+  display:flex;flex-direction:column;gap:8px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(201,168,76,.2) transparent;
+}
+@media(max-width:640px){
+  .lb-playlist{
+    flex-direction:row;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    padding-bottom:4px;
+  }
+}
+
+.lb-pl-item{
+  flex-shrink:0;
+  background:#0d0d0d;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:5px;overflow:hidden;cursor:pointer;
+  transition:all .22s;position:relative;
+}
+.lb-pl-item:hover{border-color:rgba(201,168,76,.4);background:#141414}
+.lb-pl-item.active{border-color:var(--gold);background:rgba(201,168,76,.07)}
+.lb-pl-item.active::before{
+  content:'▶';position:absolute;top:7px;right:8px;
+  font-size:10px;color:var(--gold);
+}
+@media(max-width:640px){
+  .lb-pl-item{width:150px;scroll-snap-align:start}
+}
+
+.lb-pl-thumb{
+  width:100%;height:auto;display:block;
+  opacity:.75;transition:opacity .2s;
+}
+.lb-pl-item:hover .lb-pl-thumb,.lb-pl-item.active .lb-pl-thumb{opacity:1}
+
+.lb-pl-info{padding:9px 11px}
+.lb-pl-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:3px;
+}
+.lb-pl-name{font-family:'Playfair Display',serif;font-size:13px;color:#fff;font-weight:700;line-height:1.2}
+.lb-pl-ref{font-size:10px;color:rgba(255,255,255,.28);font-style:italic}
+
+/* Footer lightbox */
+.lb-footer{
+  width:100%;max-width:920px;
+  margin-top:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:8px;
+}
+.lb-note{font-size:11px;color:rgba(255,255,255,.2);font-style:italic;font-family:'Barlow Condensed',sans-serif}
+.lb-nav{display:flex;gap:6px}
+.lb-nav-btn{
+  padding:8px 16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.5);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  border-radius:2px;cursor:pointer;transition:all .2s;
+  min-height:40px;
+}
+.lb-nav-btn:hover{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3);color:var(--gold)}
+.lb-nav-btn.active{background:rgba(201,168,76,.12);border-color:var(--gold);color:var(--gold)}
+
+/* ====================================================
+   TOAST
+   ==================================================== */
+.toast{
+  position:fixed;bottom:24px;
+  left:50%;transform:translateX(-50%) translateY(60px);
+  background:#1a1a1a;
+  border:1px solid rgba(201,168,76,.28);
+  border-left:3px solid var(--gold);
+  padding:12px 18px;border-radius:4px;
+  font-size:13px;color:var(--text);
+  z-index:500;opacity:0;transition:all .28s;
+  white-space:nowrap;pointer-events:none;
+}
+.toast.vis{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar" role="marquee">
+  <div class="ticker-label">✦ Live</div>
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="hb-brand">
+    <div class="hb-name">Mary Di <em>Iorio</em></div>
+    <div class="hb-sub">Exposições & Destaques</div>
+  </div>
+  <div class="hdr-right">
+    <div class="status-pill"><div class="sdot"></div><span class="slabel">Ativo</span></div>
+    <button class="btn-icon" id="btnRef" onclick="doRefresh()" title="Atualizar" aria-label="Atualizar página">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="23 4 23 10 17 10"/>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- MINI CARDS -->
+<div class="strip-wrap">
+  <div class="strip-head">
+    <span class="strip-eyebrow">✦ Destaques</span>
+    <div class="strip-filters">
+      <button class="sf act" onclick="fCards('all',this)">Todas</button>
+      <button class="sf" onclick="fCards('live',this)">Ao vivo</button>
+      <button class="sf" onclick="fCards('upcoming',this)">Em breve</button>
+    </div>
+  </div>
+  <div class="strip-scroll" id="cardsStrip"></div>
+</div>
+
+<!-- VUELING -->
+<section class="vueling-section">
+  <div class="v-stripe"></div>
+  <div class="v-inner">
+    <div class="v-left">
+      <div class="vbrand">
+        <div class="vlogo">Vueling</div>
+        <div class="vdiv"></div>
+        <div class="vtag">Onboart Exhibition</div>
+      </div>
+      <div class="vlive"><div class="vlive-d"></div>Acontecendo agora · Abril 2026</div>
+      <h2 class="vh1">Os voos estarão<br/><em>mais vivos</em></h2>
+      <p class="vsub">Flights are coming to life</p>
+      <div class="vline"></div>
+      <p class="vbody">A arte de <strong>Mary Di Iorio</strong> transforma a sua viagem. Obras da Série Cathedra a bordo dos aviões da Vueling — <strong>38,1 milhões</strong> de passageiros em mais de <strong>100 destinos</strong> europeus durante todo o mês de abril de 2026.</p>
+      <p class="vbodyen">Ceramic art at 30,000 feet · 5–7 daily flights · Major European capitals</p>
+    </div>
+    <div class="v-right">
+      <div>
+        <div class="vlbl">Detalhes da exposição</div>
+        <div class="vchips">
+          <span class="vc hi">✈ Vueling</span>
+          <span class="vc">🎨 Série Cathedra</span>
+          <span class="vc">🌍 Voos europeus</span>
+          <span class="vc hi">📅 1–30 Abr 2026</span>
+          <span class="vc">📱 QR Code a bordo</span>
+          <span class="vc">🏆 2ª Edição ONBOART</span>
+        </div>
+      </div>
+      <div class="vgrid">
+        <div class="vst"><div class="vstn">38.1M</div><div class="vstl">Passageiros/ano</div></div>
+        <div class="vst"><div class="vstn">100+</div><div class="vstl">Destinos europeus</div></div>
+        <div class="vst"><div class="vstn">5–7</div><div class="vstl">Voos diários</div></div>
+        <div class="vst"><div class="vstn">30K</div><div class="vstl">Pés de altitude</div></div>
+      </div>
+      <div class="vctas">
+        <button class="bvy" onclick="openVueling()">🎬 Ver Obras</button>
+        <a class="bvo" href="https://www.marydiiorio.com.br/press-news/exposi%C3%A7%C3%B4es-2025-2026" target="_blank" rel="noopener noreferrer">Portfólio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPOSIÇÕES GRID -->
+<section class="expos-sec">
+  <div class="expos-hdr">
+    <div class="expos-h">
+      <h1 class="expos-title">Exposições <em>Ativas</em></h1>
+      <p class="expos-ct" id="expoCount">Carregando…</p>
+    </div>
+    <div class="expos-filters">
+      <button class="ef act" onclick="setFilter('all',this)">Todas</button>
+      <button class="ef" onclick="setFilter('live',this)">Ao vivo</button>
+      <button class="ef" onclick="setFilter('upcoming',this)">Em breve</button>
+      <button class="ef" onclick="setFilter('award',this)">Prêmios</button>
+      <button class="ef" onclick="setFilter('feat',this)">Destaques</button>
+    </div>
+  </div>
+  <div class="expos-grid" id="exposGrid"></div>
+</section>
+
+<!-- MODAL VUELING -->
+<div class="overlay" id="vwOverlay">
+  <div class="mbox">
+    <div class="drag-handle"></div>
+    <button class="mcls" onclick="closeVueling()" aria-label="Fechar">✕</button>
+    <div class="meyebrow">✈ ONBOART · Vueling · 2ª Edição · Abril 2026</div>
+    <div class="mtitle">Obras em Exposição</div>
+    <p class="msub">Série Cathedra — Mary Di Iorio · Toque na obra para assistir à animação</p>
+
+    <div class="vw-obra-list">
+      <button class="vw-obra-btn" onclick="openLightbox(0)">
+        <div style="position:relative;overflow:hidden;">
+          <img class="vw-thumb-img"
+            src="https://drive.google.com/thumbnail?id=1twIv4oN6BGracZSVYsElg-oGAdv8Z2nP&sz=w600"
+            alt="Cathedra 117"
+            onerror="this.src='https://drive.google.com/thumbnail?id=1ACWJ6ePs0LE08uhJOg2slLPfpYi5H4MH&sz=w600'"/>
+          <div class="vw-play-overlay">
+            <div class="vw-play-circle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#000"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="vw-info">
+          <div class="vw-ser">Série Cathedra · ONBOART 2026</div>
+          <div class="vw-name">Cathedra 117</div>
+          <div class="vw-meta">Ref. 117-Cathedra-03-04 · Cerâmica animada</div>
+        </div>
+        <div class="vw-hint">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5,3 19,12 5,21"/></svg>
+          Toque para ver animação
+        </div>
+      </button>
+
+      <button class="vw-obra-btn" onclick="openLightbox(1)">
+        <div style="position:relative;overflow:hidden;">
+          <img class="vw-thumb-img"
+            src="https://drive.google.com/thumbnail?id=1VOgREITpUpdpwlnt1ZIQL5rd-Asy6pBv&sz=w600"
+            alt="Cathedra 111"
+            onerror="this.src='https://drive.google.com/thumbnail?id=1qGdkHoCi6O1lT5uHRZiBYTSNnO_k7MBd&sz=w600'"/>
+          <div class="vw-play-overlay">
+            <div class="vw-play-circle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#000"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="vw-info">
+          <div class="vw-ser">Série Cathedra · ONBOART 2026</div>
+          <div class="vw-name">Cathedra 111</div>
+          <div class="vw-meta">Ref. 111-Cathedra_04_06 · Cerâmica animada</div>
+        </div>
+        <div class="vw-hint">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5,3 19,12 5,21"/></svg>
+          Toque para ver animação
+        </div>
+      </button>
+    </div>
+
+    <div class="mfoot">
+      <p class="mnote">Catálogo oficial: Contemporary Art Station · ONBOART 2026</p>
+      <a href="https://www.contemporaryartstation.com/onboart-online-catalogue/2025/11/10/belinha-silva-kk3a2-kfrnp-a548k-xsx5b-egpkp-4xnfr-xzr6z-lm5xf-y7nkl-c97b4-2x78y-eemz8-y9afg"
+         target="_blank" rel="noopener noreferrer"
+         class="bvy" style="text-decoration:none;flex:none;padding:12px 18px">
+        Ver catálogo →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX PLAYLIST -->
+<div class="lb-overlay" id="lbOverlay">
+  <div class="lb-header">
+    <div class="lb-meta">
+      <div class="lb-eyebrow">✦ Série Cathedra · ONBOART 2026 · Vueling Airlines</div>
+      <div class="lb-title" id="lbTitle">Cathedra 117</div>
+      <div class="lb-subtitle" id="lbSubtitle">Ref. 117-Cathedra-03-04 · Cerâmica animada</div>
+    </div>
+    <button class="lb-close" onclick="closeLightbox()">✕ Fechar</button>
+  </div>
+
+  <div class="lb-body">
+    <div class="lb-frame-wrap">
+      <iframe id="lbIframe" src="" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="lb-playlist" id="lbPlaylist"></div>
+  </div>
+
+  <div class="lb-footer">
+    <div class="lb-nav" id="lbNav"></div>
+    <span class="lb-note">Google Drive · Reprodução imersiva</span>
+  </div>
+</div>
+
+<!-- MODAL EXPO DETALHE -->
+<div class="overlay" id="expoOverlay">
+  <div class="mbox" id="expoMbox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   DADOS
+   ========================================================= */
+const SRC={
+  cas:{name:'Contemporary Art Station',color:'#c9a84c'},
+  artboxy:{name:'Artboxy',color:'#e07070'},
+  artbox:{name:'Artbox.Projects Swiss',color:'#e09070'},
+  musa:{name:'MUSA Art International',color:'#50c8c0'},
+  artcurator:{name:'Art Curator Magazine',color:'#c490d0'},
+  atim:{name:'ArtTour International',color:'#a0c878'},
+  circle:{name:'Circle Foundation',color:'#7ec8e3'},
+};
+
+const EXPOS=[
+  {id:1,source:'cas',type:'exhibition',status:'live',feat:true,date:'2026-04-01',isVueling:true,
+   name:'ONBOART 2026 · Vueling Airlines',loc:'Voos Europeus · A bordo',
+   desc:'2ª edição do ONBOART. Obras da Série Cathedra expostas a bordo das aeronaves Vueling durante todo o mês de abril de 2026. Galeria voadora a 30.000 pés, conectando Paris, Barcelona, Londres, Berlim, Amsterdam, Milão, Bruxelas e Viena.',
+   tags:['Vueling','ONBOART 2026','Cathedra 117','Cathedra 111','Abril 2026'],
+   url:'https://www.contemporaryartstation.com/onboart-exhibition'},
+  {id:2,source:'artboxy',type:'exhibition',status:'live',feat:false,date:'2026-04-01',
+   name:'Nicoleta Gallery Part 7',loc:'Berlim, Alemanha',
+   desc:'7ª edição na Nicoleta Gallery em Berlim via Artboxy. Exibição digital em tela de grande formato. 1 de abril a 29 de maio de 2026.',
+   tags:['Artboxy','Nicoleta Gallery','Berlim','Abr–Mai 2026'],
+   url:'https://artboxy.com/profile/6889d89a8c7c830f2b83fcd8?section=EXHIBITIONS'},
+  {id:3,source:'artboxy',type:'exhibition',status:'live',feat:false,date:'2026-03-24',
+   name:'Thomson Gallery · Escape Lines',loc:'Zug, Suíça',
+   desc:'Exposição "Escape Lines" — temas de movimento, transformação e fuga. 24 mar a 23 mai 2026.',
+   tags:['Artboxy','Thomson Gallery','Zug','Escape Lines'],
+   url:'https://artboxy.com/profile/6889d89a8c7c830f2b83fcd8?section=EXHIBITIONS'},
+  {id:4,source:'artboxy',type:'exhibition',status:'live',feat:true,date:'2026-04-10',
+   name:'ARTEXPO MILANO 2026',loc:'Milão, Itália · Obras digitais',
+   desc:'Mary Di Iorio participa do ARTEXPO MILANO 2026 com animações da Série Cathedra em formato digital — videoarte e cerâmica animada exibidas em uma das maiores feiras de arte da Europa. Participação com obras digitais, sem presença presencial. 10 a 12 de abril de 2026.',
+   tags:['ARTEXPO 2026','Milão','Cathedra 121','Animações digitais','Videoarte'],
+   url:'https://artboxy.com/profile/6889d89a8c7c830f2b83fcd8?section=EXHIBITIONS'},
+  {id:5,source:'atim',type:'exhibition',status:'upcoming',feat:true,date:'2026-04-22',
+   name:'Earth Day 2026 · ArtTour International',loc:'Global · Presencial e Online',
+   desc:'Celebração do Dia da Terra com Viviana Puello. Projeto TONANTZIN / Artists for a Green Planet, em parceria com Create4Peace.org. Tema: "Our Power, Our Planet". 22 de abril de 2026.',
+   tags:['ArtTour International','Earth Day 2026','Viviana Puello','22 Abril'],
+   url:'https://www.arttourinternational.com/'},
+  {id:6,source:'musa',type:'exhibition',status:'upcoming',feat:true,date:'2026-07-14',
+   name:'Solo Exhibition · Palazzo Pisani-Revedin',loc:'Veneza, Itália · Biennale 2026',
+   desc:'Exposição individual no Palazzo Pisani-Revedin em Veneza, durante a Biennale di Venezia. Série Cathedra — cerâmica, animação e videoarte. Organização MUSA + CAS. 14–20 julho 2026.',
+   tags:['Solo Exhibition','Venezia','Biennale 2026','Jul 2026','MUSA','CAS'],
+   url:'https://www.musaartspace.it/'},
+  {id:7,source:'cas',type:'award',status:'award',feat:true,date:'2025-12-11',
+   name:'Persona Art Honors 2025',loc:'Contemporary Art Station',
+   desc:'Prêmio de mérito artístico pela Contemporary Art Station, reconhecendo contribuição singular à cerâmica contemporânea animada. 11 de dezembro de 2025.',
+   tags:['Prêmio','Persona Art Honors','CAS 2025'],
+   url:'https://www.contemporaryartstation.com/persona-art-honors-2025-directory/blog-post-title-one-d3lh8-chesx-rdnmr-8a3hf-4zxkj-reayk-7w956-6ekln-mshak-8lf97-sc7hx-th36t-nbebm'},
+  {id:8,source:'artcurator',type:'publication',status:'active',feat:false,date:'2025-10-14',
+   name:'Artist Spotlight',loc:'Art Curator Magazine',
+   desc:'Destaque internacional documentando participações em ArtExpo New York, ARTBASEL WEEK Basel, Nicoleta (Berlim), Andakulova (Dubai) e Thomson (Zurique).',
+   tags:['Spotlight','Art Curator Mag','Basel','ArtExpo NY'],
+   url:'https://www.contemporaryartcuratormagazine.com/home-2/mary-di-iorio-spotlight'},
+];
+
+const OBRAS=[
+  {
+    title:'Cathedra 117',
+    ref:'Ref. 117-Cathedra-03-04 · Cerâmica animada',
+    thumb:'https://drive.google.com/thumbnail?id=1twIv4oN6BGracZSVYsElg-oGAdv8Z2nP&sz=w400',
+    thumbFallback:'https://drive.google.com/thumbnail?id=1ACWJ6ePs0LE08uhJOg2slLPfpYi5H4MH&sz=w400',
+    src:'https://drive.google.com/file/d/1cbPMb7NgsyaPdguLJ4vRF_OGhhPdeGyA/preview'
+  },
+  {
+    title:'Cathedra 111',
+    ref:'Ref. 111-Cathedra_04_06 · Cerâmica animada',
+    thumb:'https://drive.google.com/thumbnail?id=1VOgREITpUpdpwlnt1ZIQL5rd-Asy6pBv&sz=w400',
+    thumbFallback:'https://drive.google.com/thumbnail?id=1qGdkHoCi6O1lT5uHRZiBYTSNnO_k7MBd&sz=w400',
+    src:'https://drive.google.com/file/d/1b3Lub3fhOsvtRv4m2iZG60jjiZTLa9qv/preview'
+  }
+];
+
+/* =========================================================
+   LIGHTBOX
+   ========================================================= */
+let lbCurrent=-1;
+
+function buildPlaylist(){
+  const pl=document.getElementById('lbPlaylist');
+  const nav=document.getElementById('lbNav');
+  pl.innerHTML=OBRAS.map((o,i)=>`
+    <div class="lb-pl-item${i===lbCurrent?' active':''}" id="lbPl${i}" onclick="switchVideo(${i})">
+      <img class="lb-pl-thumb" src="${o.thumb}" alt="${o.title}"
+           onerror="this.src='${o.thumbFallback}'"/>
+      <div class="lb-pl-info">
+        <div class="lb-pl-num">${i===lbCurrent?'▶ Reproduzindo':'Obra '+(i+1)}</div>
+        <div class="lb-pl-name">${o.title}</div>
+        <div class="lb-pl-ref">${o.ref.split('·')[0].trim()}</div>
+      </div>
+    </div>
+  `).join('');
+  nav.innerHTML=OBRAS.map((o,i)=>`
+    <button class="lb-nav-btn${i===lbCurrent?' active':''}" id="lbBtn${i}" onclick="switchVideo(${i})">${o.title}</button>
+  `).join('');
+}
+
+function openLightbox(idx){
+  document.getElementById('vwOverlay').classList.remove('open');
+  lbCurrent=idx;
+  _loadVideo(idx);
+  buildPlaylist();
+  document.getElementById('lbOverlay').classList.add('open');
+}
+
+function closeLightbox(){
+  document.getElementById('lbIframe').src='';
+  document.getElementById('lbOverlay').classList.remove('open');
+  lbCurrent=-1;
+}
+
+function switchVideo(idx){
+  if(idx===lbCurrent) return;
+  lbCurrent=idx;
+  _loadVideo(idx);
+  document.querySelectorAll('.lb-pl-item').forEach((el,i)=>{
+    el.classList.toggle('active',i===idx);
+    el.querySelector('.lb-pl-num').textContent=i===idx?'▶ Reproduzindo':'Obra '+(i+1);
+  });
+  document.querySelectorAll('.lb-nav-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+}
+
+function _loadVideo(idx){
+  const o=OBRAS[idx];
+  document.getElementById('lbTitle').textContent=o.title;
+  document.getElementById('lbSubtitle').textContent=o.ref;
+  document.getElementById('lbIframe').src=o.src;
+}
+
+/* =========================================================
+   MODAIS
+   ========================================================= */
+function openVueling(){document.getElementById('vwOverlay').classList.add('open')}
+function closeVueling(){document.getElementById('vwOverlay').classList.remove('open')}
+
+let actFilter='all',cardFilter='all';
+const s=id=>SRC[id]||{name:id,color:'#888'};
+const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+const ti=t=>t==='exhibition'?'🎨':t==='award'?'🏆':'📰';
+
+function renderTicker(){
+  const it=EXPOS.filter(e=>e.status!=='past');const all=[...it,...it];
+  document.getElementById('tickerTrack').innerHTML=all.map(e=>`
+    <span class="ticker-item">
+      <span class="tdot"></span>
+      <span>${e.name}</span>
+      <span class="tlight">${e.loc.split(',')[0].trim()}</span>
+    </span>`).join('');
+}
+
+function renderCards(){
+  let it=EXPOS.filter(e=>e.status==='live'||e.status==='upcoming'||e.feat);
+  if(cardFilter==='live') it=it.filter(e=>e.status==='live');
+  if(cardFilter==='upcoming') it=it.filter(e=>e.status==='upcoming');
+  it.sort((a,b)=>{
+    const o={live:0,upcoming:1,active:2,award:3};
+    return a.feat&&!b.feat?-1:!a.feat&&b.feat?1:(o[a.status]||9)-(o[b.status]||9);
+  });
+  document.getElementById('cardsStrip').innerHTML=it.map(e=>{
+    const sr=s(e.source);
+    const cls=e.status==='live'?' now':e.status==='upcoming'?' up':e.feat?' feat':'';
+    const bg=e.status==='live'?'<span class="blive">Ao vivo</span>':'';
+    return`<div class="mc${cls}" onclick="openExpo(${e.id})">
+      <div class="mc-lbl">${ti(e.type)} ${sr.name.split(' ')[0]}</div>
+      <div class="mc-ttl">${e.name.split('·')[0].trim()}${bg}</div>
+      <div class="mc-det">${e.loc.split(',')[0]}</div>
+    </div>`;
+  }).join('');
+}
+
+function fCards(f,btn){
+  cardFilter=f;
+  document.querySelectorAll('.sf').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');renderCards();
+}
+
+function setFilter(f,btn){
+  actFilter=f;
+  document.querySelectorAll('.ef').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');renderGrid();
+}
+
+function renderGrid(){
+  let it=[...EXPOS].sort((a,b)=>{
+    const o={live:0,upcoming:1,award:2,active:3};
+    return a.feat&&!b.feat?-1:!a.feat&&b.feat?1:(o[a.status]||9)-(o[b.status]||9);
+  });
+  if(actFilter==='live') it=it.filter(e=>e.status==='live');
+  if(actFilter==='upcoming') it=it.filter(e=>e.status==='upcoming');
+  if(actFilter==='award') it=it.filter(e=>e.type==='award');
+  if(actFilter==='feat') it=it.filter(e=>e.feat);
+  document.getElementById('expoCount').textContent=
+    `${it.length} exposição${it.length!==1?'s':''} · ${EXPOS.filter(e=>e.status==='live').length} ao vivo agora`;
+  if(!it.length){
+    document.getElementById('exposGrid').innerHTML=`
+      <div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--muted);font-size:14px">
+        Nenhuma exposição neste filtro.
+      </div>`;
+    return;
+  }
+  document.getElementById('exposGrid').innerHTML=it.map((e,i)=>{
+    const sr=s(e.source);
+    const lc=e.status==='live'?' live':'';
+    const aw=e.type==='award'?' award-c':'';
+    const bs=[];
+    if(e.status==='live')bs.push(`<span class="eb live">Ao vivo</span>`);
+    if(e.status==='upcoming')bs.push(`<span class="eb upcoming">Em breve</span>`);
+    if(e.type==='award')bs.push(`<span class="eb award">Prêmio</span>`);
+    if(e.feat)bs.push(`<span class="eb feat">Destaque</span>`);
+    return`<div class="ecard${lc}${aw}" onclick="openExpo(${e.id})" style="animation-delay:${i*0.04}s">
+      <div class="etop"><div class="ebadges">${bs.join('')}</div><span class="edate">${fd(e.date)}</span></div>
+      <div class="esrc" style="color:${sr.color}">${ti(e.type)} ${sr.name}</div>
+      <div class="ename">${e.name}</div>
+      <div class="eloc">📍 ${e.loc}</div>
+      <div class="edesc">${e.desc}</div>
+      <div class="etags">${e.tags.map(t=>`<span class="etag">${t}</span>`).join('')}</div>
+      <div class="efoot">
+        <a class="elink" href="${e.url}" target="_blank" rel="noopener noreferrer"
+           onclick="event.stopPropagation()">
+          Ver fonte
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+        <span class="ehint">toque para detalhes</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openExpo(id){
+  const e=EXPOS.find(x=>x.id===id);if(!e)return;
+  const sr=s(e.source);
+  const bs=[];
+  if(e.status==='live')bs.push(`<span class="eb live">Ao vivo</span>`);
+  if(e.status==='upcoming')bs.push(`<span class="eb upcoming">Em breve</span>`);
+  if(e.type==='award')bs.push(`<span class="eb award">Prêmio</span>`);
+  if(e.feat)bs.push(`<span class="eb feat">Destaque</span>`);
+  document.getElementById('expoMbox').innerHTML=`
+    <div class="drag-handle"></div>
+    <button class="mcls" onclick="closeExpo()" aria-label="Fechar">✕</button>
+    <div style="display:flex;gap:5px;margin-bottom:12px">${bs.join('')}</div>
+    <div class="mtitle">${e.name}</div>
+    <div style="font-size:10px;color:${sr.color};font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">
+      ${ti(e.type)} ${sr.name}
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:16px">📍 ${e.loc} · ${fd(e.date)}</div>
+    <div class="mbody">${e.desc}</div>
+    <div class="mtags">${e.tags.map(t=>`<span class="mtag">${t}</span>`).join('')}</div>
+    <div class="mctas">
+      <a href="${e.url}" target="_blank" rel="noopener noreferrer"
+         class="bvy" style="text-decoration:none">Ver fonte oficial →</a>
+      ${e.isVueling?`<button class="bvo" onclick="closeExpo();openVueling()">Ver obras Vueling</button>`:''}
+    </div>`;
+  document.getElementById('expoOverlay').classList.add('open');
+}
+
+function closeExpo(){document.getElementById('expoOverlay').classList.remove('open')}
+
+function doRefresh(){
+  const b=document.getElementById('btnRef');b.classList.add('spinning');
+  setTimeout(()=>{b.classList.remove('spinning');toast('✓ Atualizado');},900);
+}
+
+let _t;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('vis');
+  clearTimeout(_t);_t=setTimeout(()=>el.classList.remove('vis'),2500);
+}
+
+/* Fechar modais ao clicar fora ou swipe down */
+['vwOverlay','expoOverlay'].forEach(oid=>{
+  const ov=document.getElementById(oid);
+  ov.addEventListener('click',e=>{if(e.target===ov) ov.classList.remove('open');});
+  const box=ov.querySelector('.mbox');
+  if(box){
+    let ty=0;
+    box.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
+    box.addEventListener('touchend',e=>{if(e.changedTouches[0].clientY-ty>70) ov.classList.remove('open');},{passive:true});
+  }
+});
+
+document.getElementById('lbOverlay').addEventListener('click',e=>{
+  if(e.target===document.getElementById('lbOverlay')) closeLightbox();
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeVueling();closeExpo();closeLightbox();}
+  if(e.key==='ArrowRight'&&lbCurrent>=0) switchVideo((lbCurrent+1)%OBRAS.length);
+  if(e.key==='ArrowLeft'&&lbCurrent>=0) switchVideo((lbCurrent-1+OBRAS.length)%OBRAS.length);
+});
+
+renderTicker();renderCards();renderGrid();
+</script>
+</body>
+</html>
